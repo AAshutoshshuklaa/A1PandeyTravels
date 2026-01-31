@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandey Travels | Azamgarh's Premium Travel Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), #050505);
+        }
+
+        .card-gradient {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-gradient:hover {
+            border-color: #3b82f6;
+            transform: translateY(-10px);
+            background: linear-gradient(145deg, rgba(59, 130, 246, 0.1) 0%, rgba(255,255,255,0) 100%);
+        }
+
+        .orange-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        video {
+            object-fit: cover;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -2;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, #050505 100%);
+            z-index: -1;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-driving-on-a-highway-at-night-42445-large.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-xl">P</div>
+            <h1 class="text-xl md:text-2xl font-extrabold tracking-tighter">PANDEY <span class="text-blue-500">TRAVELS</span></h1>
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-medium uppercase tracking-widest">
+            <a href="#home" class="hover:text-blue-500 transition-colors">Home</a>
+            <a href="#services" class="hover:text-blue-500 transition-colors">Services</a>
+            <a href="#fleet" class="hover:text-blue-500 transition-colors">Our Fleet</a>
+            <a href="#contact" class="hover:text-blue-500 transition-colors">Contact</a>
+        </div>
+        <a href="tel:8112881544" class="btn-primary text-white px-6 py-2 rounded-full font-bold flex items-center gap-2">
+            <i data-lucide="phone-call" class="w-4 h-4"></i> Call Now
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-center px-6 md:px-24 pt-20">
+        <div class="max-w-4xl">
+            <h2 id="hero-title" class="text-5xl md:text-8xl font-extrabold leading-tight mb-6">
+                Redefining Travel in <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-600">Azamgarh.</span>
+            </h2>
+            <p id="hero-desc" class="text-lg md:text-xl text-gray-300 mb-10 max-w-xl leading-relaxed">
+                Experience premium comfort with Pandey Travels. From luxury cars to spacious buses, we provide the most reliable pickup, drop, and travel support in the region.
+            </p>
+            <div id="hero-btns" class="flex flex-wrap gap-4">
+                <a href="#fleet" class="btn-primary px-8 py-4 rounded-xl text-lg font-bold">Explore Fleet</a>
+                <a href="#services" class="bg-white/10 backdrop-blur-md border border-white/20 px-8 py-4 rounded-xl text-lg font-bold hover:bg-white/20 transition-all">Our Services</a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Stats/Highlights -->
+    <section class="py-20 px-6 md:px-24 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="reveal text-center">
+            <h3 class="text-4xl font-bold text-blue-500 mb-2">15+</h3>
+            <p class="text-gray-400 uppercase text-xs tracking-widest">Years Experience</p>
+        </div>
+        <div class="reveal text-center">
+            <h3 class="text-4xl font-bold text-blue-500 mb-2">50+</h3>
+            <p class="text-gray-400 uppercase text-xs tracking-widest">Premium Vehicles</p>
+        </div>
+        <div class="reveal text-center">
+            <h3 class="text-4xl font-bold text-blue-500 mb-2">10k+</h3>
+            <p class="text-gray-400 uppercase text-xs tracking-widest">Happy Travelers</p>
+        </div>
+        <div class="reveal text-center">
+            <h3 class="text-4xl font-bold text-blue-500 mb-2">24/7</h3>
+            <p class="text-gray-400 uppercase text-xs tracking-widest">Support</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 md:px-24 bg-zinc-950/50">
+        <div class="mb-16">
+            <h4 class="text-blue-500 font-bold uppercase tracking-[0.3em] text-sm mb-4">What we do</h4>
+            <h2 class="text-4xl md:text-6xl font-extrabold">Professional Services</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="reveal card-gradient p-8 rounded-3xl group">
+                <div class="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i data-lucide="car-front" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Car Bookings</h3>
+                <p class="text-gray-400 leading-relaxed">Luxury sedans to powerful SUVs. Book for personal trips, weddings, or business meetings.</p>
+            </div>
+
+            <div class="reveal card-gradient p-8 rounded-3xl group">
+                <div class="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i data-lucide="bus" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Bus Rentals</h3>
+                <p class="text-gray-400 leading-relaxed">Spacious and comfortable buses for large groups, pilgrims, or school trips across India.</p>
+            </div>
+
+            <div class="reveal card-gradient p-8 rounded-3xl group">
+                <div class="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i data-lucide="map-pin" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Pickup & Drop</h3>
+                <p class="text-gray-400 leading-relaxed">Timely airport, railway station, and hotel transfers. Reliable service you can count on.</p>
+            </div>
+            
+            <div class="reveal card-gradient p-8 rounded-3xl group">
+                <div class="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Travel Support</h3>
+                <p class="text-gray-400 leading-relaxed">Complete assistance for your trip planning, routes, and emergency support 24/7.</p>
+            </div>
+
+            <div class="reveal card-gradient p-8 rounded-3xl group">
+                <div class="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i data-lucide="users" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Corporate Travel</h3>
+                <p class="text-gray-400 leading-relaxed">Tailored packages for employees and executive travel with premium segments.</p>
+            </div>
+
+            <div class="reveal card-gradient p-8 rounded-3xl group">
+                <div class="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i data-lucide="compass" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Local Sightseeing</h3>
+                <p class="text-gray-400 leading-relaxed">Explore Azamgarh and nearby gems with our experienced local drivers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="py-24 px-6 md:px-24">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+                <h4 class="text-blue-500 font-bold uppercase tracking-[0.3em] text-sm mb-4">Our Fleet</h4>
+                <h2 class="text-4xl md:text-6xl font-extrabold">Choose Your Segment</h2>
+            </div>
+            <p class="text-gray-400 max-w-sm">
+                From budget-friendly hatchbacks to premium luxury coaches, we have the perfect ride for every occasion.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Sedan -->
+            <div class="reveal relative group overflow-hidden rounded-3xl h-[400px]">
+                <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?q=80&w=1000" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Sedan">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-0 p-8">
+                    <h3 class="text-3xl font-bold mb-2">Luxury Sedans</h3>
+                    <p class="text-blue-400 font-medium">Dezire, Etios, Honda City</p>
+                </div>
+            </div>
+
+            <!-- SUV -->
+            <div class="reveal relative group overflow-hidden rounded-3xl h-[400px]">
+                <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="SUV">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-0 p-8">
+                    <h3 class="text-3xl font-bold mb-2">Premium SUVs</h3>
+                    <p class="text-blue-400 font-medium">Innova Crysta, Fortuner, Scorpio</p>
+                </div>
+            </div>
+
+            <!-- Bus -->
+            <div class="reveal relative group overflow-hidden rounded-3xl h-[400px]">
+                <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1000" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Bus">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-0 p-8">
+                    <h3 class="text-3xl font-bold mb-2">Traveler & Bus</h3>
+                    <p class="text-blue-400 font-medium">12 to 50 Seater Coaches</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section id="contact" class="py-24 px-6 md:px-24 bg-blue-600 rounded-[3rem] mx-6 my-12 text-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-4xl md:text-7xl font-extrabold mb-8">Ready to start your journey?</h2>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-6">
+                        <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-blue-100 text-sm uppercase tracking-widest">Call us anytime</p>
+                            <a href="tel:8112881544" class="text-2xl md:text-3xl font-bold hover:underline">+91 8112881544</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-blue-100 text-sm uppercase tracking-widest">Our Base</p>
+                            <p class="text-2xl md:text-3xl font-bold">Azamgarh, Uttar Pradesh</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-8 md:p-12 rounded-[2rem] text-black">
+                <h3 class="text-3xl font-bold mb-6">Quick Enquiry</h3>
+                <form class="space-y-4" onsubmit="event.preventDefault(); document.getElementById('success-msg').classList.remove('hidden');">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Full Name</label>
+                        <input type="text" placeholder="John Doe" class="w-full px-4 py-3 bg-gray-100 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Phone Number</label>
+                        <input type="tel" placeholder="+91 00000 00000" class="w-full px-4 py-3 bg-gray-100 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Vehicle Type</label>
+                        <select class="w-full px-4 py-3 bg-gray-100 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                            <option>Sedan (4 Seater)</option>
+                            <option>SUV (7 Seater)</option>
+                            <option>Bus/Traveler</option>
+                        </select>
+                    </div>
+                    <button class="w-full btn-primary text-white py-4 rounded-xl font-bold text-lg mt-4">Get Free Quote</button>
+                    <p id="success-msg" class="hidden text-green-600 font-bold text-center mt-2">Thank you! We will call you back shortly.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 md:px-24 border-t border-white/10 text-center md:text-left">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tighter mb-2">PANDEY <span class="text-blue-500">TRAVELS</span></h1>
+                <p class="text-gray-500 text-sm">Best-in-class travel services since 2010.</p>
+            </div>
+            <div class="flex gap-6 text-gray-400">
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="facebook"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="instagram"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="twitter"></i></a>
+            </div>
+            <p class="text-gray-500 text-sm">
+                &copy; 2024 Pandey Travels. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        const tl = gsap.timeline();
+        tl.from("#hero-title", {
+            y: 100,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power4.out"
+        })
+        .from("#hero-desc", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out"
+        }, "-=0.8")
+        .from("#hero-btns", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out"
+        }, "-=0.6");
+
+        // Reveal Animations on Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        revealElements.forEach((el) => {
+            gsap.to(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+
+        // Parallax effect for fleet images
+        gsap.utils.toArray('.reveal img').forEach(img => {
+            gsap.to(img, {
+                yPercent: 10,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: img,
+                    scrub: true
+                }
+            });
+        });
+
+        // Smooth Scroll handling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
